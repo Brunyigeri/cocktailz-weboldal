@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CocktailZ · Budapest cocktail bar</title>
+<meta name="description" content="CocktailZ: signature cocktails printed on the foam, served at PRLMNT Bar in Budapest.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CocktailZ · Budapest cocktail bar">
+<meta property="og:description" content="Signature cocktails printed on the foam, served in Budapest.">
+<meta property="og:image" content="assets/bar-background.jpg">
+<meta name="theme-color" content="#140808">
+<link rel="preload" as="image" href="assets/bg-hero.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/extra.css">
+<script>
+  document.documentElement.classList.add('js');
+  // if GSAP never arrives, show everything instead of leaving it hidden
+  setTimeout(() => { if (!window.__intro) document.documentElement.classList.remove('js'); }, 2500);
+  // missing photo → hide the broken image, keep the glow
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('missing'); }, true);
+</script>
+</head>
+<body id="top">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 7h26L16 21z"/><path d="M7 11h18" opacity=".55"/><path d="M16 21v13M10 34h12"/><path d="M25 2l-7 10"/><circle cx="17.6" cy="12.6" r="1.9"/>
+    <path d="M50 12.5a9 9 0 1 0 0 15"/><path d="M56 12h14L56 28h14"/>
+  </symbol>
+  <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CocktailZ, back to top"><svg aria-hidden="true"><use href="#logo"/></svg>CocktailZ</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="#cocktails">Cocktails</a>
+      <a class="nav-link" href="#collabs">Collabs</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ on Instagram"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="bg">
+      <picture>
+        <img src="assets/bg-hero.webp" data-fb="assets/bg-hero.png assets/bar-background.jpg" alt="Dark red bar interior lit by a warm neon sign" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero-inner">
+      <span class="eyebrow" data-intro>PRLMNT BAR · BUDAPEST</span>
+      <!-- one .line per headline line -->
+      <h1 class="display"><span class="line"><span lang="hu">Elegancia a pohárban.</span></span></h1>
+      <p class="sub" lang="hu" data-intro>Koktélok, amelyek habján a város, a film és a stílus rajzolódik ki.</p>
+      <a class="btn" href="#cocktails" data-intro data-magnetic aria-label="See the cocktails">See the cocktails</a>
+    </div>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-track"><span>COCKTAILZ <b>✦</b> BUDAPEST <b>✦</b> PRINTED ON THE FOAM <b>✦</b> </span><span>COCKTAILZ <b>✦</b> BUDAPEST <b>✦</b> PRINTED ON THE FOAM <b>✦</b> </span><span>COCKTAILZ <b>✦</b> BUDAPEST <b>✦</b> PRINTED ON THE FOAM <b>✦</b> </span><span>COCKTAILZ <b>✦</b> BUDAPEST <b>✦</b> PRINTED ON THE FOAM <b>✦</b> </span></div></div>
+
+  <section class="table" id="table" aria-labelledby="table-title">
+    <div class="table-bg"><img src="assets/table-scene.webp" data-fb="assets/table-scene.png assets/bar-background.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <div class="table-head"><span class="eyebrow">Four signatures</span><h2 id="table-title">Pick your glass</h2></div>
+      <div class="glasses">
+        <a class="glass" style="--c:#4f86ff" href="cocktail-blue-moonwalk.html" aria-label="Blue Moonwalk: view cocktail"><div class="g-photo"><img src="assets/cocktail-blue-moonwalk.jpg" alt="" loading="lazy"></div><strong>Blue Moonwalk</strong><small>View cocktail →</small></a>
+        <a class="glass" style="--c:#ff6aa6" href="cocktail-pink-lady.html" aria-label="Pink Lady: view cocktail"><div class="g-photo"><img src="assets/cocktail-pink-lady.jpg" alt="" loading="lazy"></div><strong>Pink Lady</strong><small>View cocktail →</small></a>
+        <a class="glass" style="--c:#6f8bff" href="cocktail-brooklyn.html" aria-label="Brooklyn: view cocktail"><div class="g-photo"><img src="assets/cocktail-brooklyn.jpg" alt="" loading="lazy"></div><strong>Brooklyn</strong><small>View cocktail →</small></a>
+        <a class="glass" style="--c:#ff7a3d" href="cocktail-budapest-sunset.html" aria-label="Budapest Sunset: view cocktail"><div class="g-photo"><img src="assets/cocktail-budapest-sunset.jpg" alt="" loading="lazy"></div><strong>Budapest Sunset</strong><small>View cocktail →</small></a>
+      </div>
+      <div class="table-caption" aria-hidden="true"><strong class="tc-name"></strong><p class="tc-text" lang="hu"></p></div>
+    </div>
+  </section>
+
+  <section class="switch" id="cocktails" aria-labelledby="cocktails-title">
+    <div class="sw-bg" aria-hidden="true">
+      <div class="sw-layer on" style="--tint:#2c55dc"><img src="assets/bg-blue-moonwalk.webp" data-fb="assets/bg-blue-moonwalk.png assets/bar-background.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sw-layer" style="--tint:#d9587f"><img src="assets/bg-pink-lady.webp" data-fb="assets/bg-pink-lady.png assets/bar-background.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sw-layer" style="--tint:#1b2b90"><img src="assets/bg-brooklyn.webp" data-fb="assets/bg-brooklyn.png assets/bar-background.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="sw-layer" style="--tint:#e2622b"><img src="assets/bg-budapest-sunset.webp" data-fb="assets/bg-budapest-sunset.png assets/bar-background.jpg" alt="" loading="lazy" decoding="async"></div>
+    </div>
+    <svg class="sw-filter" aria-hidden="true" focusable="false"><filter id="liquid" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <div class="wrap sw-grid">
+      <a class="sw-photo" href="cocktail-blue-moonwalk.html" aria-label="Blue Moonwalk: view cocktail"><img src="assets/cocktail-blue-moonwalk.jpg" alt="Blue Moonwalk: a tall blue drink with a white-suited figure printed on the foam" width="720" height="900" loading="lazy" decoding="async"></a>
+      <div class="sw-text">
+        <span class="eyebrow">Our four</span>
+        <h2 id="cocktails-title">Signature cocktails</h2>
+        <div class="sw-copies">
+          <div class="sw-copy on" id="sw-panel-0" role="tabpanel" aria-labelledby="sw-tab-0">
+            <h3 class="sw-name">Blue Moonwalk</h3>
+            <p class="sw-desc" lang="hu">Friss, sima, egy kis ritmussal: a hab tetején egy táncoló figura.</p>
+            <a class="more" href="cocktail-blue-moonwalk.html" aria-label="Blue Moonwalk: view cocktail">View cocktail →</a>
+          </div>
+          <div class="sw-copy" id="sw-panel-1" role="tabpanel" aria-labelledby="sw-tab-1">
+            <h3 class="sw-name">Pink Lady</h3>
+            <p class="sw-desc" lang="hu">Rózsaszín és selymes, kissé csábító klasszikus. A hab tetején Marilyn.</p>
+            <a class="more" href="cocktail-pink-lady.html" aria-label="Pink Lady: view cocktail">View cocktail →</a>
+          </div>
+          <div class="sw-copy" id="sw-panel-2" role="tabpanel" aria-labelledby="sw-tab-2">
+            <h3 class="sw-name">Brooklyn</h3>
+            <p class="sw-desc" lang="hu">Mély kék és arany, New York a pohár szélén. Erős, de könnyed.</p>
+            <a class="more" href="cocktail-brooklyn.html" aria-label="Brooklyn: view cocktail">View cocktail →</a>
+          </div>
+          <div class="sw-copy" id="sw-panel-3" role="tabpanel" aria-labelledby="sw-tab-3">
+            <h3 class="sw-name">Budapest Sunset</h3>
+            <p class="sw-desc" lang="hu">A Parlament naplementében, meleg narancs-rózsa színekkel. Igazi budapesti koktél.</p>
+            <a class="more" href="cocktail-budapest-sunset.html" aria-label="Budapest Sunset: view cocktail">View cocktail →</a>
+          </div>
+        </div>
+        <p class="note">Every drink is printed on the foam. Ask us about the current menu.</p>
+      </div>
+      <div class="sw-tabs" role="tablist" aria-label="Choose a cocktail">
+        <button type="button" role="tab" id="sw-tab-0" aria-controls="sw-panel-0" aria-selected="true" tabindex="0" aria-label="Show Blue Moonwalk" data-slug="blue-moonwalk" data-alt="Blue Moonwalk: a tall blue drink with a white-suited figure printed on the foam">Blue Moonwalk</button>
+        <button type="button" role="tab" id="sw-tab-1" aria-controls="sw-panel-1" aria-selected="false" tabindex="-1" aria-label="Show Pink Lady" data-slug="pink-lady" data-alt="Pink Lady: a pink coupe with a painted portrait on the foam">Pink Lady</button>
+        <button type="button" role="tab" id="sw-tab-2" aria-controls="sw-panel-2" aria-selected="false" tabindex="-1" aria-label="Show Brooklyn" data-slug="brooklyn" data-alt="Brooklyn: a dark blue coupe with the Statue of Liberty on a Van Gogh-style night sky printed on the foam">Brooklyn</button>
+        <button type="button" role="tab" id="sw-tab-3" aria-controls="sw-panel-3" aria-selected="false" tabindex="-1" aria-label="Show Budapest Sunset" data-slug="budapest-sunset" data-alt="Budapest Sunset: a coupe with the Parliament at sunset printed on the foam">Budapest Sunset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="collabs" id="collabs" aria-labelledby="collabs-title">
+    <div class="wrap">
+      <h2 id="collabs-title">Collaborations &amp; one-night specials</h2>
+      <div class="strip">
+        <figure>
+          <div class="frame"><picture><img src="assets/collab-hollywood-kiss.jpg" alt="Hollywood Kiss: an orange drink with a Marilyn print on the foam" width="900" height="1125" loading="lazy" decoding="async"></picture></div>
+          <figcaption>Hollywood Kiss</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><picture><img src="assets/collab-giulia.jpg" alt="Shangri-La × Giulia: a citrus coupe with a lemon print, Capri scene behind" width="900" height="1125" loading="lazy" decoding="async"></picture></div>
+          <figcaption>Shangri-La × Giulia</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><picture><img src="assets/collab-glossy.jpg" alt="Mobilfox × Glossy: black foam reading GLOSSY on a dark marble bar" width="900" height="1125" loading="lazy" decoding="async"></picture></div>
+          <figcaption>Mobilfox × Glossy</figcaption>
+        </figure>
+      </div>
+      <a class="btn btn-ghost" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="See more on Instagram"><svg aria-hidden="true"><use href="#ig"/></svg>See more on Instagram</a>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="bg">
+      <picture><img src="assets/bg-hero.webp" data-fb="assets/bg-hero.png assets/bar-background.jpg" alt="" loading="lazy" decoding="async"></picture>
+    </div>
+    <div class="wrap">
+      <h2 id="contact-title">Book an event or ask us anything</h2>
+      <p lang="hu">Rendezvényre, csapatépítésre vagy privát estére is foglalhatsz. Írj e-mailt, vagy keress meg Instagramon.</p>
+      <a class="mail" href="mailto:schuckertzita@gmail.com" aria-label="Send an e-mail to schuckertzita@gmail.com">schuckertzita@gmail.com</a>
+      <div><a class="btn btn-ghost pulse" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="Message us on Instagram"><svg aria-hidden="true"><use href="#ig"/></svg>Message us on Instagram</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CocktailZ, back to top"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <small>© 2026 CocktailZ · Budapest</small>
+    <div class="foot-right">
+      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ on Instagram"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+      <a class="top-link" href="#top" aria-label="Back to top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/extra.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
