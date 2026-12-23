@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Budapest Sunset · CocktailZ Budapest</title>
-<meta name="description" content="Budapest Sunset, a CocktailZ signature cocktail: a rocks glass with the Parliament printed on top, pink fading to clear.">
+<title>Budapest Sunset | CocktailZ Budapest</title>
+<meta name="description" content="A Parlament naplementében, meleg narancs-rózsa színekkel. Igazi budapesti koktél.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Budapest Sunset · CocktailZ Budapest">
-<meta property="og:description" content="Budapest Sunset, a CocktailZ signature cocktail: a rocks glass with the Parliament printed on top, pink fading to clear.">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Budapest Sunset | CocktailZ Budapest">
+<meta property="og:description" content="A Parlament naplementében, meleg narancs-rózsa színekkel. Igazi budapesti koktél.">
 <meta property="og:image" content="assets/bar-background.jpg">
 <meta name="theme-color" content="#140808">
 <link rel="preload" as="image" href="assets/bg-budapest-sunset.webp" type="image/webp" fetchpriority="high">
@@ -15,16 +16,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/extra.css">
 <script>
   document.documentElement.classList.add('js');
   // if GSAP never arrives, show everything instead of leaving it hidden
   setTimeout(() => { if (!window.__intro) document.documentElement.classList.remove('js'); }, 2500);
-  // missing photo → hide the broken image, keep the glow
   document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('missing'); }, true);
 </script>
 </head>
-<body id="top" class="t-sunset">
+<body id="top" class="t-sunset" data-slug="budapest-sunset">
 <svg class="sprite" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3 7h26L16 21z"/><path d="M7 11h18" opacity=".55"/><path d="M16 21v13M10 34h12"/><path d="M25 2l-7 10"/><circle cx="17.6" cy="12.6" r="1.9"/>
@@ -34,58 +33,55 @@
     <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
   </symbol>
 </svg>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="CocktailZ home"><svg aria-hidden="true"><use href="#logo"/></svg>CocktailZ</a>
-    <nav class="nav" aria-label="Main">
-      <a class="nav-link" href="index.html#cocktails">Cocktails</a>
-      <a class="nav-link" href="index.html#collabs">Collabs</a>
-      <a class="nav-link" href="index.html#contact">Contact</a>
-      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ on Instagram"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+    <a class="brand" href="index.html" aria-label="CocktailZ, főoldal"><svg aria-hidden="true"><use href="#logo"/></svg>CocktailZ</a>
+    <nav class="nav" aria-label="Fő navigáció">
+      <a class="nav-link" href="index.html#koktelok">Koktélok</a>
+      <a class="nav-link" href="index.html#szolgaltatas">Habnyomtatás</a>
+      <a class="nav-link" href="index.html#kollabok">Kollabok</a>
+      <a class="nav-link" href="index.html#rolunk">Rólunk</a>
+      <a class="nav-link" href="index.html#kapcsolat">Kapcsolat</a>
+      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ az Instagramon"><svg aria-hidden="true"><use href="#ig"/></svg></a>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <section class="drink">
-    <div class="bg">
-      <picture><img src="assets/bg-budapest-sunset.webp" data-fb="assets/bg-budapest-sunset.png assets/bar-background.jpg" alt="" fetchpriority="high"></picture>
-    </div>
-    <a class="back" href="index.html#cocktails" aria-label="Back to all cocktails">← Back to all cocktails</a>
+    <div class="bg"><img src="assets/bg-budapest-sunset.webp" data-fb="assets/bg-budapest-sunset.png assets/bar-background.jpg" alt="" decoding="async" fetchpriority="high"><img src="assets/bg2-budapest-sunset.webp" data-fb="assets/bg2-budapest-sunset.png assets/bar-background.jpg" alt="" decoding="async" class="bg2"></div>
     <div class="wrap drink-grid">
-      <div>
+      <div class="drink-text">
+        <a class="text-link back" href="index.html#koktelok">Vissza a koktélokhoz</a>
         <h1 data-reveal>Budapest Sunset</h1>
-        <p class="desc" lang="hu" data-reveal>A Budapest Sunset a Parlament naplementéjét hozza a pohárba. Meleg, narancsos-rózsaszín színek, egy ital, amely a várost mesélte el.</p>
+        <p class="lead" data-reveal>A Budapest Sunset a Parlament naplementéjét hozza a pohárba. Meleg, narancsos-rózsaszín színek, egy ital, amely a várost meséli el.</p>
       </div>
-      <div class="drink-photo">
-        <picture><img src="assets/cocktail-budapest-sunset.jpg" alt="Budapest Sunset: a rocks glass with the Parliament printed on top, pink fading to clear" width="900" height="1125" fetchpriority="high"></picture>
-      </div>
-      <div class="spacer"></div>
+      <div class="drink-photo"><div class="frame"><img src="assets/cocktail-budapest-sunset.jpg" alt="Budapest Sunset: narancsszínű koktél talpas pohárban, habján a Parlament naplementében" width="1179" height="1346" fetchpriority="high"></div></div>
     </div>
   </section>
 
-  <nav class="next" aria-label="Next cocktail">
-    <div class="next-bg" aria-hidden="true"><img src="assets/bg2-blue-moonwalk.webp" data-fb="assets/bg2-blue-moonwalk.png assets/bar-background.jpg" alt="" loading="lazy" decoding="async"></div>
-    <a href="cocktail-blue-moonwalk.html" aria-label="Next cocktail: Blue Moonwalk"><span>Next cocktail →</span><strong>Blue Moonwalk</strong></a>
+  <nav class="next" aria-label="Következő koktél">
+    <div class="next-bg" aria-hidden="true"><img src="assets/bg2-blue-moonwalk.webp" data-fb="assets/bg2-blue-moonwalk.png assets/bar-background.jpg" alt="" decoding="async" loading="lazy"></div>
+    <a href="cocktail-blue-moonwalk.html"><span>Következő koktél</span><strong>Blue Moonwalk</strong></a>
   </nav>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="CocktailZ, back to top"><svg aria-hidden="true"><use href="#logo"/></svg></a>
-    <small>© 2026 CocktailZ · Budapest</small>
+    <a class="brand" href="#top" aria-label="CocktailZ, vissza a tetejére"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <small>© 2026 CocktailZ, Budapest</small>
     <div class="foot-right">
-      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ on Instagram"><svg aria-hidden="true"><use href="#ig"/></svg></a>
-      <a class="top-link" href="#top" aria-label="Back to top">Back to top ↑</a>
+      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ az Instagramon"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+      <a class="text-link" href="#top">Vissza a tetejére</a>
     </div>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="assets/extra.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

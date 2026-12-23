@@ -1,21 +1,15 @@
 # CocktailZ weboldal
 
-Plain HTML/CSS/JS. Open `index.html` in a browser; no build step.
-Shared styles and scripts: `assets/site.css`, `assets/site.js`.
+Sima HTML/CSS/JS, nincs build lépés: nyisd meg az `index.html`-t böngészőben.
+Közös stílus és szkript: `assets/site.css`, `assets/site.js`. Animáció: GSAP, ScrollTrigger, Lenis (CDN-ről).
 
-## Texts
+## Képek és videók
 
-All placeholders are filled (Hungarian copy). The "Served at…" line was removed for now; its style (`.served`) is still in site.css.
+- A hátterek `.webp` képe töltődik be először, a `.png` a tartalék, a `bar-background.jpg` a végső (`data-fb` a HTML-ben).
+- A `*-loop.mp4` a ping-pong (előre, majd visszafelé) változat, ezt használja az oldal. Az eredeti `.mp4` megmaradt.
+- Újrakészítés: `ffmpeg -i be.mp4 -an -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[c]" -map "[c]" -crf 23 -pix_fmt yuv420p -movflags +faststart ki-loop.mp4`
+- Videó csak asztali nézetben töltődik be, és csak akkor megy, amikor látszik.
 
-## Images
+## Élesítés előtt
 
-All photos are in `assets/`. Backgrounds and ingredients have a `.webp` copy that loads first;
-the `.png` is the fallback, and `bar-background.jpg` is the last resort (`data-fb` chain in the HTML,
-handled in `assets/extra.js`). To regenerate WebP files after replacing a PNG, any tool works
-(e.g. `cwebp -q 86 -resize 1920 0 bg-x.png -o bg-x.webp`).
-
-Videos (`bg-hero.mp4`, `bg-blue-moonwalk.mp4`) load only on desktop, and only play while visible.
-
-## Before going live
-
-- `og:image` is a relative path; change it to the full URL once the domain is known.
+- Az `og:image` relatív útvonal; ha megvan a domain, írd át teljes URL-re.
