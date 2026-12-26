@@ -87,7 +87,6 @@ img.fallback { filter: blur(7px) saturate(1.15); }
 .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: grid; place-items: center; text-align: center; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--bg) 2%, rgba(20, 8, 8, .66) 45%, rgba(20, 8, 8, .36)); }
 .hero-inner { position: relative; z-index: 1; max-width: 1280px; padding: 110px var(--pad) 130px; }
-.place { font-size: 17px; font-weight: 600; color: var(--gold); }
 .hero h1 { margin: 20px 0 24px; font-size: clamp(50px, 9.4vw, 152px); line-height: .98; }
 .line { display: block; overflow: hidden; padding: .1em 0 .16em; margin: -.1em 0 -.16em; }
 .line > span { display: inline-block; padding-right: .06em; }
@@ -156,6 +155,22 @@ html.js .hero .line > span { transform: translateY(120%); }
   .kinds { display: flex; justify-content: space-between; }
 }
 
+/* who it is for, and the three steps */
+.who { padding: var(--space) 0 0; }
+.who-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.who .facts { max-width: none; margin: 0; }
+.who .facts div { grid-template-columns: 170px 1fr; }
+.how { padding: var(--space) 0; }
+.steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); margin: clamp(36px, 5vw, 72px) 0; padding: 0; }
+.steps li { counter-increment: step; padding-top: 20px; border-top: 1px solid var(--rule); }
+.steps li::before { content: counter(step); font: 540 clamp(56px, 6vw, 92px)/1 var(--serif); color: var(--gold); }
+.steps h3 { margin-top: 18px; font-size: clamp(26px, 2.4vw, 36px); }
+.steps p { max-width: 34ch; margin-top: 12px; color: var(--cream-2); }
+@media (max-width: 760px) {
+  .who-grid, .steps { grid-template-columns: 1fr; }
+  .who .facts div { grid-template-columns: 1fr; gap: 4px; }
+}
+
 /* collabs */
 .collabs { padding: var(--space) 0; }
 .collabs h2 { max-width: 15ch; margin-bottom: clamp(36px, 5vw, 72px); }
@@ -163,7 +178,6 @@ html.js .hero .line > span { transform: translateY(120%); }
 .strip figure:nth-child(even) { margin-top: clamp(32px, 6vw, 96px); }
 .strip .frame { aspect-ratio: 4/5; }
 .strip .frame img { transform: scale(1.1); }
-.strip figcaption { margin-top: 14px; font-family: var(--serif); font-size: 24px; letter-spacing: -.01em; }
 .collabs .btn { margin-top: clamp(40px, 5vw, 64px); }
 @media (max-width: 900px) {
   .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74%, 380px); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 12px; scroll-padding: 0 var(--pad); }
@@ -187,7 +201,7 @@ html.js .hero .line > span { transform: translateY(120%); }
 .contact p { max-width: 52ch; margin: 28px 0 44px; font-size: 18px; color: var(--cream-2); }
 .mail { display: inline-block; padding-bottom: 6px; border-bottom: 1px solid var(--gold); font-family: var(--serif); font-size: clamp(26px, 4.4vw, 64px); letter-spacing: -.02em; line-height: 1.15; text-decoration: none; overflow-wrap: anywhere; transition: color .25s; }
 .mail:hover { color: var(--gold); }
-.contact .btn { margin-top: 40px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 
 /* footer */
 .site-footer { padding: 36px 0; border-top: 1px solid rgba(201, 163, 90, .2); }
@@ -209,6 +223,7 @@ html.js .hero .line > span { transform: translateY(120%); }
 .back { display: inline-block; margin-bottom: 28px; }
 .drink h1 { display: inline-block; padding-right: .12em; padding-bottom: .08em; font-size: clamp(56px, 8.4vw, 136px); line-height: .95; }
 .drink .lead { margin-top: 24px; }
+.drink .btn { margin-top: 36px; }
 .drink-photo { position: relative; isolation: isolate; height: min(74svh, 760px); aspect-ratio: 4/5; }
 .drink-photo::before { content: ""; position: absolute; inset: -22%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--tint), transparent); filter: blur(20px); opacity: .85; }
 .drink-photo .frame { height: 100%; }

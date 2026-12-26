@@ -138,8 +138,7 @@
   // ===== HOME =====
   if (hero) {
     gsap.timeline({ delay: introDelay, defaults: { ease: 'power3.out' } })
-      .to('.hero .place', { opacity: 1, duration: .6 })
-      .to('.hero .line > span', { y: 0, duration: 1.1 }, '-=.3')
+      .to('.hero .line > span', { y: 0, duration: 1.1 })
       .to('.hero .sub, .hero .btn', { opacity: 1, duration: .7, stagger: .12 }, '-=.5');
 
     // leaving the hero, the bar closes into a glass-sized circle
@@ -147,33 +146,8 @@
       .fromTo('.hero .bg', { clipPath: 'circle(82% at 50% 50%)' }, { clipPath: 'circle(14% at 50% 72%)' }, 0)
       .to('.hero-inner', { y: -90, opacity: 0, duration: .3 }, 0);
 
-    // table scene: pinned on desktop, scrolling moves the focus from glass to glass
-    const tbl = $('.table'), glasses = $$('.glass', tbl), layers = $$('.layer', tbl), cap = $('.caption', tbl);
+    // pins are created in page order, so each one is measured after the pins above it
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px) and (min-height: 600px)', () => {
-      tbl.classList.add('is-pinned');
-      let active = -1;
-      const focus = i => {
-        if (i === active) return; active = i;
-        glasses.forEach((g, k) => g.classList.toggle('active', k === i));
-        layers.forEach((l, k) => l.classList.toggle('on', k === i));
-        $('strong', cap).textContent = $('h3', glasses[i]).textContent;
-        $('p', cap).textContent = $('p', glasses[i]).textContent;
-        gsap.fromTo(cap.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .08, ease: 'power3.out', overwrite: true });
-      };
-      focus(0);
-      const onFocus = glasses.map((g, i) => { const f = () => focus(i); g.addEventListener('focus', f); return f; });
-      ScrollTrigger.create({
-        trigger: tbl, start: 'top top', end: '+=240%', pin: true, anticipatePin: 1,
-        onUpdate: st => focus(Math.min(glasses.length - 1, Math.floor(st.progress * glasses.length)))
-      });
-      return () => {
-        tbl.classList.remove('is-pinned');
-        glasses.forEach((g, i) => { g.classList.remove('active'); g.removeEventListener('focus', onFocus[i]); });
-        layers.forEach(l => l.classList.remove('on'));
-      };
-    });
-    mm.add('(max-width: 900px), (max-height: 599px)', () => { glasses.forEach(g => open($('.g-photo', g), '50% 55%', g)); });
 
     // foam printing: scroll drives the print head across logo, face and pattern
     const print = $('.print'), sheets = $$('.sheet', print), kinds = $$('.kinds li', print), headEl = $('.print-head', print);
@@ -199,6 +173,33 @@
       printing({ trigger: '.sheets', start: 'top 75%', end: () => '+=' + innerHeight * .9 });
       return () => print.classList.remove('is-live');
     });
+
+    // table scene: pinned on desktop, scrolling moves the focus from glass to glass
+    const tbl = $('.table'), glasses = $$('.glass', tbl), layers = $$('.layer', tbl), cap = $('.caption', tbl);
+    mm.add('(min-width: 901px) and (min-height: 600px)', () => {
+      tbl.classList.add('is-pinned');
+      let active = -1;
+      const focus = i => {
+        if (i === active) return; active = i;
+        glasses.forEach((g, k) => g.classList.toggle('active', k === i));
+        layers.forEach((l, k) => l.classList.toggle('on', k === i));
+        $('strong', cap).textContent = $('h3', glasses[i]).textContent;
+        $('p', cap).textContent = $('p', glasses[i]).textContent;
+        gsap.fromTo(cap.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .08, ease: 'power3.out', overwrite: true });
+      };
+      focus(0);
+      const onFocus = glasses.map((g, i) => { const f = () => focus(i); g.addEventListener('focus', f); return f; });
+      ScrollTrigger.create({
+        trigger: tbl, start: 'top top', end: '+=240%', pin: true, anticipatePin: 1,
+        onUpdate: st => focus(Math.min(glasses.length - 1, Math.floor(st.progress * glasses.length)))
+      });
+      return () => {
+        tbl.classList.remove('is-pinned');
+        glasses.forEach((g, i) => { g.classList.remove('active'); g.removeEventListener('focus', onFocus[i]); });
+        layers.forEach(l => l.classList.remove('on'));
+      };
+    });
+    mm.add('(max-width: 900px), (max-height: 599px)', () => { glasses.forEach(g => open($('.g-photo', g), '50% 55%', g)); });
 
     // collabs and team
     $$('.strip .frame').forEach((f, i) => {
