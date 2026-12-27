@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Látkép, minta ehető korongra | CocktailZ</title>
+<meta name="description" content="Látkép a korongon: egy város vagy helyszín, a saját fényeivel.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Látkép, minta ehető korongra | CocktailZ">
+<meta property="og:description" content="Látkép a korongon: egy város vagy helyszín, a saját fényeivel.">
+<meta property="og:image" content="https://brunyigeri.github.io/cocktailz-weboldal/assets/minta-latkep.jpg">
+<meta name="theme-color" content="#140808">
+<link rel="preload" as="image" href="assets/bg-budapest-sunset.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  document.documentElement.classList.add('js');
+  // if GSAP never arrives, show everything instead of leaving it hidden
+  setTimeout(() => { if (!window.__intro) document.documentElement.classList.remove('js'); }, 2500);
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.classList.add('missing'); }, true);
+</script>
+</head>
+<body id="top" class="t-sunset" data-slug="budapest-sunset">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 7h26L16 21z"/><path d="M7 11h18" opacity=".55"/><path d="M16 21v13M10 34h12"/><path d="M25 2l-7 10"/><circle cx="17.6" cy="12.6" r="1.9"/>
+    <path d="M50 12.5a9 9 0 1 0 0 15"/><path d="M56 12h14L56 28h14"/>
+  </symbol>
+  <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="CocktailZ, főoldal"><svg aria-hidden="true"><use href="#logo"/></svg>CocktailZ</a>
+    <nav class="nav" aria-label="Fő navigáció">
+      <a class="nav-link" href="index.html#korongok">Korongok</a>
+      <a class="nav-link" href="index.html#mintak">Minták</a>
+      <a class="nav-link" href="index.html#hogyan">Hogyan megy</a>
+      <a class="nav-link" href="index.html#rolunk">Rólunk</a>
+      <a class="nav-link" href="index.html#ajanlatkeres">Ajánlatkérés</a>
+      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ az Instagramon"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="drink">
+    <div class="bg"><img src="assets/bg-budapest-sunset.webp" data-fb="assets/bg-budapest-sunset.png assets/bar-background.jpg" alt="" decoding="async" fetchpriority="high"><img src="assets/bg2-budapest-sunset.webp" data-fb="assets/bg2-budapest-sunset.png assets/bar-background.jpg" alt="" decoding="async" class="bg2"></div>
+    <div class="wrap drink-grid">
+      <div class="drink-text">
+        <a class="text-link back" href="index.html#mintak">Vissza a mintákhoz</a>
+        <h1 data-reveal>Látkép</h1>
+        <p class="lead" data-reveal>Egy fotó a városról vagy a helyszínről is lehet minta. Szép emlék esküvőn, ahol a helyszín kerül a pohárra, és elegáns gesztus céges esten, ahol a vendégek messziről érkeznek.</p>
+        <a class="btn" href="mailto:schuckertzita@gmail.com" data-reveal>Ajánlatot kérek</a>
+      </div>
+      <div class="drink-photo"><div class="frame"><img src="assets/minta-latkep.jpg" alt="Ehető korong a Parlament látképével naplementében, egy pohár tetején" width="700" height="875" fetchpriority="high"></div></div>
+    </div>
+  </section>
+
+  <nav class="next" aria-label="Következő minta">
+    <div class="next-bg" aria-hidden="true"><img src="assets/bg2-blue-moonwalk.webp" data-fb="assets/bg2-blue-moonwalk.png assets/bar-background.jpg" alt="" decoding="async" loading="lazy"></div>
+    <a href="minta-figura.html"><span>Következő minta</span><strong>Figura</strong></a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CocktailZ, vissza a tetejére"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <small>© 2026 CocktailZ, Budapest</small>
+    <div class="foot-right">
+      <a class="icon-btn" href="https://www.instagram.com/cocktail___z/" target="_blank" rel="noopener" aria-label="CocktailZ az Instagramon"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+      <a class="text-link" href="#top">Vissza a tetejére</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

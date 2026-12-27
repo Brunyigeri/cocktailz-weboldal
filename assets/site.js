@@ -283,7 +283,6 @@
     open('.drink-photo .frame', '50% 50%', null, .25);
     gsap.from('.drink-photo', { scale: .92, duration: 1.8, delay: .25, ease: 'power3.out' });
     gsap.to('.drink .bg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: drink, start: 'top top', end: 'bottom top', scrub: true } });
-    if ($('.second')) open('.second .frame', '50% 60%', '.second-grid');
     gsap.fromTo('.next-bg', { yPercent: -10 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.next', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 

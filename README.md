@@ -12,4 +12,4 @@ Közös stílus és szkript: `assets/site.css`, `assets/site.js`. Animáció: GS
 
 ## Élesítés előtt
 
-- Az `og:image` relatív útvonal; ha megvan a domain, írd át teljes URL-re.
+- Az `og:image` a GitHub Pages címre mutat; ha megvan a végleges domain, írd át.
