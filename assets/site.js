@@ -165,7 +165,7 @@
     };
     mm.add('(min-width: 901px) and (min-height: 700px)', () => {
       print.classList.add('is-pinned');
-      ScrollTrigger.create({ trigger: print, start: 'top top', end: '+=160%', pin: true, anticipatePin: 1 });
+      ScrollTrigger.create({ trigger: print, start: 'top top', end: '+=160%', pin: true });
       printing({ trigger: print, start: 'top 55%', end: () => '+=' + innerHeight * 2.05, invalidateOnRefresh: true });
       return () => print.classList.remove('is-pinned', 'is-live');
     });
@@ -174,27 +174,94 @@
       return () => print.classList.remove('is-live');
     });
 
+    // who it is for: the active word follows the normal scroll (no pin), hover takes over
+    const aud = $('.aud'), people = $$('li', aud);
+    mm.add('(min-width: 901px)', () => {
+      aud.classList.add('is-live');
+      let now = -1, step = -1;
+      const show = i => {
+        if (i === now) return;
+        people.forEach((p, k) => { p.classList.toggle('was', k === now); p.classList.remove('on'); });
+        void aud.offsetWidth; // restart the circle even when going back to the last photo
+        people[i].classList.remove('was'); void aud.offsetWidth;
+        people[i].classList.add('on'); now = i;
+      };
+      show(0);
+      void aud.offsetHeight; // commit the collapsed height before transitions switch on
+      aud.classList.add('is-ready');
+      const onEnter = people.map((p, i) => { const f = () => show(i); p.addEventListener('pointerenter', f); return f; });
+      ScrollTrigger.create({
+        trigger: aud, start: 'center 80%', end: 'center 25%',
+        onUpdate: st => { const i = Math.min(people.length - 1, Math.floor(st.progress * people.length)); if (i !== step) { step = i; show(i); } }
+      });
+      return () => {
+        aud.classList.remove('is-live', 'is-ready');
+        people.forEach((p, i) => { p.classList.remove('on', 'was'); p.removeEventListener('pointerenter', onEnter[i]); });
+      };
+    });
+
+    // how it goes: the korong is made once, on its own clock; hovering a step replays it
+    const making = $('.making'), steps = $('.steps'), stepEls = $$('li', steps);
+    if (making) {
+      const disc = $('.m-disc', making), d = { y: 310, sx: 1, sy: 1 };
+      const place = () => disc.setAttribute('transform', `matrix(${d.sx} 0 0 ${d.sy} 300 ${d.y})`);
+      const m = s => $$(s, making);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+      tl.fromTo(m('.m-logo'), { strokeDasharray: 420, strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: .9 }, 0)
+        .addLabel('s0', .8)
+        .fromTo(m('.m-ring'), { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: .8 }, .9)
+        .addLabel('s1', 1.7)
+        .fromTo(m('.m-line'), { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 1, stagger: .08 }, 1.9)
+        .fromTo(m('.m-drink'), { opacity: 0 }, { opacity: 1, duration: .8 }, 2.4)
+        .fromTo(d, { y: 310, sx: 1, sy: 1 }, { y: 120, sx: .93, sy: .215, duration: 1, onUpdate: place }, 1.9)
+        .to(d, { y: 200, duration: .6, ease: 'bounce.out', onUpdate: place }, 2.95)
+        .fromTo(m('.m-ripple'), { opacity: .9, scale: 1, transformOrigin: '50% 50%' }, { opacity: 0, scale: 1.3, duration: .9, ease: 'power2.out', immediateRender: false }, 3.2)
+        .addLabel('s2', 4.1);
+      const mark = () => { const t = tl.time(), n = t < .9 ? 0 : t < 1.9 ? 1 : 2; stepEls.forEach((s, i) => s.classList.toggle('on', i <= n)); };
+      tl.eventCallback('onUpdate', () => { place(); mark(); });
+      steps.classList.add('is-live'); place(); mark();
+      let played = false;
+      ScrollTrigger.create({ trigger: making, start: 'top 60%', once: true, onEnter: () => tl.play().then(() => { played = true; }) });
+      if (matchMedia('(hover: hover)').matches) {
+        stepEls.forEach((s, i) => s.addEventListener('pointerenter', () => { if (played) tl.tweenTo('s' + i, { duration: .9, ease: 'power2.inOut' }); }));
+        steps.addEventListener('pointerleave', () => { if (played) tl.tweenTo('s2', { duration: 1.2, ease: 'power2.inOut' }); });
+      }
+    }
+
     // table scene: pinned on desktop, scrolling moves the focus from glass to glass
     const tbl = $('.table'), glasses = $$('.glass', tbl), layers = $$('.layer', tbl), cap = $('.caption', tbl);
     mm.add('(min-width: 901px) and (min-height: 600px)', () => {
       tbl.classList.add('is-pinned');
-      let active = -1;
+      let active = -1, capTl = null;
+      const fill = () => {
+        $('strong', cap).textContent = $('h3', glasses[active]).textContent;
+        $('p', cap).textContent = $('p', glasses[active]).textContent;
+      };
       const focus = i => {
-        if (i === active) return; active = i;
+        if (i === active) return;
+        const first = active < 0; active = i;
         glasses.forEach((g, k) => g.classList.toggle('active', k === i));
-        layers.forEach((l, k) => l.classList.toggle('on', k === i));
-        $('strong', cap).textContent = $('h3', glasses[i]).textContent;
-        $('p', cap).textContent = $('p', glasses[i]).textContent;
-        gsap.fromTo(cap.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .08, ease: 'power3.out', overwrite: true });
+        // layers stack in order and the ones below stay opaque, so the table never flashes through
+        layers.forEach((l, k) => l.classList.toggle('on', k <= i));
+        if (first) { fill(); return; }
+        // old text leaves, then the new one arrives: .7s in all, like the cards
+        if (capTl) capTl.kill();
+        capTl = gsap.timeline()
+          .to(cap.children, { opacity: 0, y: -12, duration: .22, ease: 'power2.in' })
+          .add(fill)
+          .set(cap.children, { y: 16 })
+          .to(cap.children, { opacity: 1, y: 0, duration: .48, ease: 'power3.out' });
       };
       focus(0);
       const onFocus = glasses.map((g, i) => { const f = () => focus(i); g.addEventListener('focus', f); return f; });
       ScrollTrigger.create({
-        trigger: tbl, start: 'top top', end: '+=240%', pin: true, anticipatePin: 1,
+        trigger: tbl, start: 'top top', end: '+=160%', pin: true,
         onUpdate: st => focus(Math.min(glasses.length - 1, Math.floor(st.progress * glasses.length)))
       });
       return () => {
         tbl.classList.remove('is-pinned');
+        if (capTl) capTl.kill();
+        gsap.set(cap.children, { clearProps: 'opacity,transform' });
         glasses.forEach((g, i) => { g.classList.remove('active'); g.removeEventListener('focus', onFocus[i]); });
         layers.forEach(l => l.classList.remove('on'));
       };

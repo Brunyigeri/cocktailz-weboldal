@@ -85,26 +85,62 @@
   </section>
 
   <section class="who" aria-labelledby="who-title">
-    <div class="wrap who-grid">
+    <div class="wrap">
       <h2 id="who-title" data-rise>Kiknek készül</h2>
-      <dl class="facts">
-        <div><dt>Céges rendezvény</dt><dd>A céged logója vagy az esemény grafikája minden poháron.</dd></div>
-        <div><dt>Esküvő</dt><dd>Monogram, dátum vagy a pár portréja a köszöntő italon.</dd></div>
-        <div><dt>Bár</dt><dd>Saját minta az itallap egy koktéljához vagy egy tematikus estéhez.</dd></div>
-        <div><dt>Étterem</dt><dd>Az étterem emblémája vagy egy szezonális motívum az italok tetején.</dd></div>
-      </dl>
+      <ul class="aud">
+        <li>
+          <div class="aud-photo"><img src="assets/collab-glossy.jpg" alt="Feliratos korongok négy koktélon, márványpulton" width="720" height="900" loading="lazy" decoding="async"></div>
+          <div class="aud-text"><h3>Céges rendezvény</h3><p>A céged logója vagy az esemény grafikája minden poháron.</p></div>
+        </li>
+        <li>
+          <div class="aud-photo"><img src="assets/collab-hollywood-kiss.jpg" alt="Portré a korongon, narancsszínű koktél tetején" width="1179" height="1170" loading="lazy" decoding="async"></div>
+          <div class="aud-text"><h3>Esküvő</h3><p>Monogram, dátum vagy a pár portréja a köszöntő italon.</p></div>
+        </li>
+        <li>
+          <div class="aud-photo"><img src="assets/cocktail-blue-moonwalk.jpg" alt="Fehér öltönyös figura egy kék koktél korongján" width="1179" height="1206" loading="lazy" decoding="async"></div>
+          <div class="aud-text"><h3>Bár</h3><p>Saját minta az itallap egy koktéljához vagy egy tematikus estéhez.</p></div>
+        </li>
+        <li>
+          <div class="aud-photo aud-photo--giulia"><img src="assets/collab-giulia.jpg" alt="A Shangri-La és a Giulia közös korongja egy talpas poháron, mellette az étlap" loading="lazy" decoding="async"></div>
+          <div class="aud-text"><h3>Étterem</h3><p>Az étterem emblémája vagy egy szezonális motívum az italok tetején.</p></div>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="how" id="hogyan" aria-labelledby="how-title">
-    <div class="wrap">
-      <h2 id="how-title" data-rise>Hogyan megy</h2>
-      <ol class="steps">
-        <li><h3>Elküldöd a mintát</h3><p>Logót, fotót vagy rajzot, a darabszámmal együtt.</p></li>
-        <li><h3>Jóváhagyod</h3><p>Megmutatjuk, hogyan fest a korongon. Addig nem készül el, amíg rá nem bólintasz.</p></li>
-        <li><h3>Megkapod a korongokat</h3><p>Az italok habjára kerülnek, és kezdődhet az este.</p></li>
-      </ol>
-      <a class="btn" href="mailto:schuckertzita@gmail.com">Ajánlatot kérek</a>
+    <div class="wrap how-grid">
+      <svg class="making" viewBox="0 0 600 620" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="foam" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#fdf3e6"/><stop offset="1" stop-color="#e3c9b1"/></radialGradient>
+          <linearGradient id="drinkfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9772f"/><stop offset="1" stop-color="#7a2d28"/></linearGradient>
+        </defs>
+        <!-- the markup shows the finished drink; site.js rewinds it and plays the three steps -->
+        <g class="m-glass">
+          <path class="m-drink" d="M112 214C124 330 214 392 300 392S476 330 488 214Z" fill="url(#drinkfill)"/>
+          <g stroke="#c9a35a" stroke-width="2.5" stroke-linecap="round">
+            <path class="m-line" pathLength="1" d="M100 200C108 334 206 402 292 404V556"/>
+            <path class="m-line" pathLength="1" d="M500 200C492 334 394 402 308 404V556"/>
+            <ellipse class="m-line" pathLength="1" cx="300" cy="570" rx="112" ry="20"/>
+            <ellipse class="m-line" pathLength="1" cx="300" cy="200" rx="200" ry="47"/>
+          </g>
+        </g>
+        <ellipse class="m-ripple" cx="300" cy="200" rx="200" ry="47" stroke="#f7dc9a" stroke-width="2" opacity="0"/>
+        <g class="m-disc" transform="matrix(.93 0 0 .215 300 200)">
+          <circle class="m-fill" r="198" fill="url(#foam)"/>
+          <circle class="m-ring" r="198" pathLength="1" stroke="#c9a35a" stroke-width="7" transform="rotate(-90)"/>
+          <svg class="m-logo" x="-135" y="-68" width="270" height="135" viewBox="0 0 80 40"><use href="#logo"/></svg>
+        </g>
+      </svg>
+      <div>
+        <h2 id="how-title" data-rise>Hogyan megy</h2>
+        <ol class="steps">
+          <li><h3>Elküldöd a mintát</h3><p>Logót, fotót vagy rajzot, a darabszámmal együtt.</p></li>
+          <li><h3>Jóváhagyod</h3><p>Megmutatjuk, hogyan fest a korongon. Addig nem készül el, amíg rá nem bólintasz.</p></li>
+          <li><h3>Megkapod a korongokat</h3><p>Az italok habjára kerülnek, és kezdődhet az este.</p></li>
+        </ol>
+        <a class="btn" href="mailto:schuckertzita@gmail.com">Ajánlatot kérek</a>
+      </div>
     </div>
   </section>
 
