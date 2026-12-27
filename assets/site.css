@@ -112,6 +112,15 @@ html.js .hero .line > span { transform: translateY(120%); }
 .g-text { padding-top: 16px; }
 .g-text h3 { font-size: clamp(24px, 2.2vw, 32px); }
 .g-text p { margin: 8px 0 10px; font-size: 16px; color: var(--cream-2); }
+/* the button on each photo: full label, or just the arrow on a card that is not in focus */
+.g-photo { position: relative; }
+.g-photo img { transition: scale .7s var(--ease); }
+.g-cta { position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; height: 48px; padding: 0 14px 0 20px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 16px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .7); transition: background-color .25s, padding .7s var(--ease); }
+.g-cta span { max-width: 180px; margin-right: 10px; overflow: hidden; transition: max-width .7s var(--ease), margin .7s var(--ease), opacity .4s; }
+.g-cta svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.glass:hover .g-photo img { scale: 1.04; }
+.glass:hover .g-cta { background: #dcb874; }
+.glass:hover .g-cta svg { transform: translateX(3px); }
 .caption { display: none; }
 @media (max-width: 900px) { .glasses { grid-template-columns: 1fr 1fr; gap: 32px 16px; } }
 @media (max-width: 480px) { .glasses { grid-template-columns: 1fr; } .g-photo { aspect-ratio: 1; } }
@@ -120,12 +129,14 @@ html.js .hero .line > span { transform: translateY(120%); }
 .table.is-pinned .wrap { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(18px, 3vh, 34px); }
 .table.is-pinned h2 { font-size: clamp(32px, 3.4vw, 52px); }
 .table.is-pinned .glasses { display: flex; margin: 0; min-height: 0; --gap-g: clamp(16px, 2vw, 28px); gap: var(--gap-g); container-type: inline-size; }
-.table.is-pinned .glass { flex: 1 1 0; min-width: 0; opacity: .55; transform: scale(.94); transition: flex-grow .7s var(--ease), opacity .7s var(--ease), transform .7s var(--ease); }
-.table.is-pinned .glass:hover { opacity: .8; }
+.table.is-pinned .glass { flex: 1 1 0; min-width: 0; opacity: .7; transform: scale(.94); transition: flex-grow .7s var(--ease), opacity .7s var(--ease), transform .7s var(--ease); }
+.table.is-pinned .glass:hover { opacity: 1; }
+.table.is-pinned .glass:not(.active) .g-cta { padding: 0 14px; }
+.table.is-pinned .glass:not(.active) .g-cta span { max-width: 0; margin-right: 0; opacity: 0; }
 .table.is-pinned .glass.active { flex-grow: 2.1; opacity: 1; transform: none; }
 .table.is-pinned .g-photo { position: relative; height: 100%; aspect-ratio: auto; box-shadow: 0 0 0 1px transparent; transition: box-shadow .7s var(--ease); }
 /* the photo keeps the open card's width (2.1 of 5.1 shares), so a card reveals it instead of re-cropping it */
-.table.is-pinned .g-photo img { position: absolute; top: 0; left: 50%; width: calc((100cqw - 3 * var(--gap-g)) * 2.1 / 5.1); max-width: none; transform: translateX(-50%); }
+.table.is-pinned .g-photo img { position: absolute; top: 0; left: 50%; width: calc((100cqw - 3 * var(--gap-g)) * 2.1 / 5.1); max-width: none; transform: translateX(-50%); transform-origin: 0 50%; }
 .table.is-pinned .active .g-photo { box-shadow: 0 0 0 1px var(--c), 0 24px 60px -20px rgba(0, 0, 0, .8); }
 .table.is-pinned .g-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
 .table.is-pinned .caption { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--gap); align-items: end; min-height: 92px; }
